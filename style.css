@@ -45,7 +45,7 @@ header {
     color: white;
     padding: 20px; /* Espacement interne */
     display: flex; /* Disposition horizontale pour aligner les éléments */
-    align-items: center; /* Aligne les éléments verticalement */
+/*     align-items: center; /* Aligne les éléments verticalement */ */
     position: relative; /* Nécessaire pour recentrer le titre */
 }
 
@@ -62,8 +62,8 @@ header {
 
 /* Photo à droite */
 .header-photo {
-    width: 100px; /* Taille de la photo */
-    height: 100px; /* Taille de la photo */
+    width: 200px; /* Taille de la photo */
+    height: 200px; /* Taille de la photo */
     object-fit: cover; /* Ajuste bien l'image au conteneur */
     border-radius: 8px; /* Coins légèrement arrondis */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre douce */
