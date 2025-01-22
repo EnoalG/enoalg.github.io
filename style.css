@@ -59,3 +59,31 @@ footer {
     bottom: 0;
     width: 100%;
 }
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+li strong {
+    font-size: 1.2em;
+}
+
+li a {
+    color: #005f73;
+    text-decoration: none;
+}
+
+li a:hover {
+    text-decoration: underline;
+}
+
