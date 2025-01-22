@@ -143,6 +143,7 @@ nav ul li a:hover {
 }
 
 .news-item .date {
+    white-space: nowrap;
     font-weight: bold; 
     font-size: 1rem;
     color: #888;
