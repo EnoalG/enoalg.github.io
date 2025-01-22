@@ -65,7 +65,7 @@ header {
 .header-photo {
     width: 100px; /* Taille de la photo */
     height: 100px; /* Taille de la photo */
-    border-radius: 0%; /* Photo carré */
+    border-radius: 100%; /* Photo carré */
     object-fit: cover; /* Ajuste bien l'image à son conteneur circulaire */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ajoute une ombre douce */
 }
