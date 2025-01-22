@@ -61,6 +61,14 @@ header {
     object-fit: cover; /* Ajuste l'image pour qu'elle remplisse bien le conteneur circulaire */
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre douce */
 }
+/* Style pour la photo */
+.header-photo {
+    width: 100px; /* Taille de la photo */
+    height: 100px; /* Taille de la photo */
+    border-radius: 50%; /* Photo circulaire */
+    object-fit: cover; /* Ajuste bien l'image à son conteneur circulaire */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ajoute une ombre douce */
+}
 
 header h1 {
     margin: 0;
