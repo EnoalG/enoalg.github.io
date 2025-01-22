@@ -38,34 +38,28 @@ header {
     position: relative; /* Nécessaire pour que l'image en position absolue se base sur le header */
     padding-right: 80px; 
 }
-/* Photo centrée et ajustée */
-.centered-photo {
-    position: absolute; /* Positionnement précis par rapport au header */
-    top: 50%; /* Centre verticalement dans le header */
-    transform: translate(-50%, -50%); /* Ajuste pour que le centre de l'image soit au bon endroit */
-    right: 20%; /* Ajuste la position pour la rapprocher du centre */
-    width: 120px; /* Taille de l'image (modifiable) */
-    height: 120px; /* Taille de l'image (modifiable) */
-    border-radius: 50%; /* Rend la photo circulaire */
-    object-fit: cover; /* Ajuste l'image pour remplir le cercle */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre esthétique */
+
+/* Conteneur pour le nom et la photo */
+.header-content {
+    display: flex; /* Permet de placer le nom et la photo côte à côte */
+    align-items: center; /* Aligne verticalement les éléments */
+    justify-content: center; /* Centrage global */
+    gap: 20px; /* Espace entre le nom et la photo */
 }
-/* Positionner la photo en haut à droite */
-.top-right-photo {
-    position: absolute; /* Position absolue par rapport au parent */
-    top: 10px; /* Espacement depuis le haut */
-    right: 10px; /* Espacement depuis la droite */
-    width: 50px; /* Taille de la photo (ajustable) */
-    height: 50px; /* Taille de la photo (ajustable) */
-    border-radius: 50%; /* Photo circulaire */
-    object-fit: cover; /* Ajuste l'image pour qu'elle remplisse bien le conteneur circulaire */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre douce */
+
+/* Style pour le titre */
+.site-title {
+    text-decoration: none; /* Supprime le soulignement du lien */
+    color: inherit; /* Garde la couleur blanche */
+    font-size: 2rem; /* Taille du texte */
+    margin: 0;
 }
+
 /* Style pour la photo */
 .header-photo {
-    width: 100px; /* Taille de la photo */
-    height: 100px; /* Taille de la photo */
-    border-radius: 8px; /* Coins légèrement arrondis (ou 0 pour un carré parfait) */
+    width: 80px; /* Réduit la taille de la photo */
+    height: 80px; /* Assure une taille carrée */
+    border-radius: 0; /* Pas d'arrondi, carré parfait */
     object-fit: cover; /* Ajuste bien l'image pour remplir le conteneur */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ajoute une ombre douce */
 }
