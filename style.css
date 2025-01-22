@@ -45,7 +45,7 @@ header {
     color: white;
     padding: 20px; /* Espacement interne */
     display: flex; /* Disposition horizontale pour aligner les éléments */
-/*     align-items: center; /* Aligne les éléments verticalement */ */
+    align-items: right; /* Aligne les éléments verticalement */
     position: relative; /* Nécessaire pour recentrer le titre */
 }
 
