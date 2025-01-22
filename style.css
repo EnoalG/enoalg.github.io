@@ -63,7 +63,7 @@ header {
 
 /* Photo à droite */
 .header-photo {
-    position: absolute;
+/*     position: absolute; */
     width: 200px; /* Taille de la photo */
     height: 200px; /* Taille de la photo */
     object-fit: cover; /* Ajuste bien l'image au conteneur */
