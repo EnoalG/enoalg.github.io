@@ -45,31 +45,31 @@ header {
     color: white;
     padding: 20px; /* Espacement interne */
     display: flex; /* Disposition horizontale pour aligner les éléments */
-    align-items: center; /* Aligne les éléments verticalement */
-    justify-content: space-between; /* Espacement entre le titre et l'image */
-    position: relative; /* Nécessaire pour recentrer le titre */
+    align-items: left;
 }
 
-/* Titre centré */
+/* Conteneur pour centrer et disposer les éléments */
+.header-content {
+    display: flex;
+    flex-direction: column; /* Empile les éléments verticalement */
+    align-items: flex-start; /* Aligne tous les éléments à gauche */
+}
+
+/* Titre */
 .site-title {
-    text-decoration: none; /* Pas de soulignement */
-    color: inherit; /* Garde la couleur blanche */
-    font-size: 2rem; /* Taille du texte */
-    margin: 0 auto; /* Centre horizontalement le texte */
-    position: absolute; /* Permet de recentrer le titre dans le header */
-    left: 50%; /* Centre le titre horizontalement */
-    transform: translateX(-50%); /* Ajuste la position à partir du centre */
+    text-decoration: none;
+    color: white;
+    font-size: 2rem;
+    margin: 0;
 }
 
-/* Photo à droite */
+/* Image du header */
 .header-photo {
-/*     position: absolute; */
-    width: 200px; /* Taille de la photo */
-    height: 200px; /* Taille de la photo */
-    object-fit: cover; /* Ajuste bien l'image au conteneur */
-    border-radius: 8px; /* Coins légèrement arrondis */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre douce */
-    margin-left: auto; /* Pousse la photo à droite */
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 10px;
 }
 
 header h1 {
