@@ -137,3 +137,16 @@ footer p {
 body {
     animation: fadeIn 1s ease-in-out;
 }
+
+/* Style pour le titre cliquable */
+.site-title {
+    text-decoration: none; /* Supprime le soulignement */
+    color: inherit; /* Conserve la couleur du texte définie pour le h1 */
+    cursor: pointer; /* Change le curseur pour indiquer que c'est cliquable */
+}
+
+/* Désactive tout effet au survol */
+.site-title:hover {
+    text-decoration: none;
+    color: inherit;
+}
