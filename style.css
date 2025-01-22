@@ -27,24 +27,26 @@ a:hover {
     color: #023e8a;
 }
 
-
-/* Header */
+/* 
 header {
     background: linear-gradient(90deg, #0077b6, #00b4d8);
     color: white;
     text-align: center;
     padding: 1.5rem 0;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: relative; /* Nécessaire pour que l'image en position absolue se base sur le header */
+    position: relative;
     padding-right: 80px; 
-}
+} 
+*/
 
-/* Conteneur pour le nom et la photo */
-.header-content {
-    display: flex; /* Permet de placer le nom et la photo côte à côte */
-    align-items: center; /* Aligne verticalement les éléments */
-    justify-content: center; /* Centrage global */
-    gap: 20px; /* Espace entre le nom et la photo */
+/* Style général du header */
+header {
+    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    color: white;
+    padding: 20px; /* Espacement interne */
+    display: flex; /* Disposition en ligne pour aligner le titre et la photo */
+    align-items: center; /* Centre verticalement les éléments */
+    justify-content: space-between; /* Titre centré et image à droite */
 }
 
 /* Style pour le titre */
@@ -52,16 +54,16 @@ header {
     text-decoration: none; /* Supprime le soulignement du lien */
     color: inherit; /* Garde la couleur blanche */
     font-size: 2rem; /* Taille du texte */
-    margin: 0;
+    margin: 0 auto; /* Centre horizontalement le titre */
 }
 
 /* Style pour la photo */
 .header-photo {
-    width: 80px; /* Réduit la taille de la photo */
-    height: 80px; /* Assure une taille carrée */
-    border-radius: 0; /* Pas d'arrondi, carré parfait */
+    width: 100px; /* Taille de la photo */
+    height: 100px; /* Taille de la photo */
     object-fit: cover; /* Ajuste bien l'image pour remplir le conteneur */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ajoute une ombre douce */
+    border-radius: 8px; /* Coins arrondis (ou 0 pour carré parfait) */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre douce */
 }
 
 header h1 {
