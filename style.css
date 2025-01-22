@@ -52,12 +52,26 @@ section h2 {
 /* Footer */
 footer {
     text-align: center;
-    padding: 10px 0;
+    padding: 20px 0;
     background: #005f73;
     color: #fff;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+}
+
+.social-links {
+    margin-top: 10px;
+}
+
+.social-links a {
+    margin: 0 10px;
+    display: inline-block;
+}
+
+.social-links img {
+    transition: transform 0.2s ease;
+}
+
+.social-links img:hover {
+    transform: scale(1.2);
 }
 
 /* ul {
