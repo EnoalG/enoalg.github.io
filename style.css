@@ -104,7 +104,7 @@ section h2 {
 
 /* Footer */
 footer {
-    background: #005f73;
+    background: linear-gradient(90deg, #0077b6, #00b4d8);
     color: #fff;
     text-align: center;
     padding: 20px 0;
