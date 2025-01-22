@@ -44,26 +44,30 @@ header {
     background: linear-gradient(90deg, #0077b6, #00b4d8);
     color: white;
     padding: 20px; /* Espacement interne */
-    display: flex; /* Disposition en ligne pour aligner le titre et la photo */
-    align-items: center; /* Centre verticalement les éléments */
-    justify-content: space-between; /* Titre centré et image à droite */
+    display: flex; /* Disposition horizontale pour aligner les éléments */
+    align-items: center; /* Aligne les éléments verticalement */
+    position: relative; /* Nécessaire pour recentrer le titre */
 }
 
-/* Style pour le titre */
+/* Titre centré */
 .site-title {
-    text-decoration: none; /* Supprime le soulignement du lien */
+    text-decoration: none; /* Pas de soulignement */
     color: inherit; /* Garde la couleur blanche */
     font-size: 2rem; /* Taille du texte */
-    margin: 0 auto; /* Centre horizontalement le titre */
+    margin: 0 auto; /* Centre horizontalement le texte */
+    position: absolute; /* Permet de recentrer le titre dans le header */
+    left: 50%; /* Centre le titre horizontalement */
+    transform: translateX(-50%); /* Ajuste la position à partir du centre */
 }
 
-/* Style pour la photo */
+/* Photo à droite */
 .header-photo {
     width: 100px; /* Taille de la photo */
     height: 100px; /* Taille de la photo */
-    object-fit: cover; /* Ajuste bien l'image pour remplir le conteneur */
-    border-radius: 8px; /* Coins arrondis (ou 0 pour carré parfait) */
+    object-fit: cover; /* Ajuste bien l'image au conteneur */
+    border-radius: 8px; /* Coins légèrement arrondis */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre douce */
+    margin-left: auto; /* Pousse la photo à droite */
 }
 
 header h1 {
