@@ -45,7 +45,7 @@ header {
     color: white;
     padding: 20px; /* Espacement interne */
     display: flex; /* Disposition horizontale pour aligner les éléments */
-    align-items: left;
+    position: relative;
 }
 
 /* Conteneur pour centrer et disposer les éléments */
@@ -70,6 +70,18 @@ header {
     object-fit: cover;
     border-radius: 50%;
     margin-top: 10px;
+}
+
+/* Positionner la photo en haut à droite */
+.top-right-photo {
+    position: absolute; /* Position absolue par rapport au parent */
+    top: 10px; /* Espacement depuis le haut */
+    right: 10px; /* Espacement depuis la droite */
+    width: 50px; /* Taille de la photo (ajustable) */
+    height: 50px; /* Taille de la photo (ajustable) */
+    border-radius: 50%; /* Photo circulaire */
+    object-fit: cover; /* Ajuste l'image pour qu'elle remplisse bien le conteneur circulaire */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajoute une ombre douce */
 }
 
 header h1 {
