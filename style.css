@@ -153,6 +153,7 @@ nav ul li a:hover {
 .news-item .description {
     color: #555;
     margin-right: 10px;
+    flex-wrap: wrap; 
 }
 
 .news-item .news-link {
