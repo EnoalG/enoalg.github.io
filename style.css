@@ -166,8 +166,7 @@ nav ul li a:hover {
 .news-item .news-link:hover {
     text-decoration: underline;
 }
-
-/* Section */
+/* 
 section {
     margin: 20px auto;
     padding: 20px;
@@ -186,6 +185,59 @@ section {
     
     margin-left: 20px; 
     margin-bottom: 10px; 
+} */
+
+/* Style pour la section About - Remplacer la règle "section" par "section#about" si vous voulez que ça n'affecte que cette section */
+section#about {
+    /* Retirez la max-width et le margin-auto si vous l'aviez dans la règle générique "section" */
+    
+    /* >>> C'EST LA CLÉ : met le paragraphe et le bloc d'images côte à côte <<< */
+    display: flex;
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne sur mobile */
+    align-items: flex-start; /* Aligne le contenu en haut */
+    gap: 30px; /* Ajoute un espace entre le texte et les images */
+
+    /* Conserver les styles généraux pour la section si vous les aviez */
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 800px; 
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Le titre doit prendre toute la largeur au-dessus de tout */
+section#about h2 {
+    width: 100%;
+}
+
+/* Le paragraphe de texte prend l'espace restant à gauche */
+section#about p {
+    flex: 1; /* Permet au texte de prendre le maximum d'espace disponible */
+    min-width: 300px; /* S'assure que le texte ne soit pas trop compressé */
+}
+
+/* Conteneur des deux images (le bloc à droite) */
+.about-images-container {
+    /* >>> C'EST LA CLÉ : empile les images verticalement <<< */
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; /* Espace entre les deux images */
+    
+    /* Définit la largeur du bloc d'images et l'empêche de rétrécir */
+    width: 180px; 
+    flex-shrink: 0; 
+    align-items: center; /* Centre les images si elles sont plus petites que 180px */
+}
+
+/* Style individuel pour chaque image */
+.about-photo {
+    /* Rendre les images responsive à la largeur du conteneur */
+    max-width: 100%; 
+    height: auto; 
+    
+    /* Supprimer l'ancien 'float: right;' qui n'est plus nécessaire */
+    /* margin-left: 0; et margin-bottom: 0; car le gap gère l'espacement */
 }
 
 section:hover {
