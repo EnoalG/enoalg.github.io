@@ -187,6 +187,13 @@ section {
     margin-bottom: 10px; 
 }
 
+.blog_post_photo {
+    width: 256px; 
+    height: auto;
+    border-radius: 8px; 
+    margin-top: 10px; 
+}
+
 
 section:hover {
     transform: translateY(-5px);
