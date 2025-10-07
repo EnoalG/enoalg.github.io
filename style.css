@@ -18,18 +18,18 @@ body {
 
 /* Liens */
 a {
-    color: #0077b6;
+    color: #ef233c;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 a:hover {
-    color: #023e8a;
+    color: #bb1a2e;
 }
 
 /* 
 header {
-    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    background: linear-gradient(90deg, #2b2d42, #8d99ae);
     color: white;
     text-align: center;
     padding: 1.5rem 0;
@@ -41,7 +41,7 @@ header {
 
 /* Style général du header */
 header {
-    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    background: linear-gradient(90deg, #2b2d42, #8d99ae);
     color: white;
     padding: 20px; /* Espacement interne */
     display: flex; /* Disposition horizontale pour aligner les éléments */
@@ -157,7 +157,7 @@ nav ul li a:hover {
 }
 
 .news-item .news-link {
-    color: #005f73;
+    color: #2b2d42;
     text-decoration: none;
     font-weight: bold;
     margin-left: auto;
@@ -203,12 +203,12 @@ section:hover {
 section h2 {
     font-size: 2rem;
     margin-top: 0;
-    color: #005f73;
+    color: #2b2d42;
 }
 
 /* Footer */
 footer {
-    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    background: linear-gradient(90deg, #2b2d42, #8d99ae);
     color: #fff;
     text-align: center;
     padding: 20px 0;
