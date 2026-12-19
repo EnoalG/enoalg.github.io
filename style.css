@@ -12,8 +12,8 @@
     --ink-soft: #4a5866;
     --ink-faint: #8a94a0;
     --rule: #dcd9d1;
-    --accent: #d23f1d;          /* ARTISHAU red */
-    --accent-soft: rgba(210, 63, 29, 0.10);
+    --accent: #1f5f8b;          /* steel blue (ARTISHAU navy family) */
+    --accent-soft: rgba(31, 95, 139, 0.10);
 
     --font-text: 'Source Sans 3', 'Helvetica Neue', Arial, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: var(--font-text);
@@ -29,8 +29,8 @@
         --ink-soft: #a9b1ba;
         --ink-faint: #6d7782;
         --rule: #2a3038;
-        --accent: #ff7552;
-        --accent-soft: rgba(255, 117, 82, 0.12);
+        --accent: #6cb0e0;
+        --accent-soft: rgba(108, 176, 224, 0.14);
     }
 }
 
