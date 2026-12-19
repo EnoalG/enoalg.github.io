@@ -64,8 +64,8 @@
 
                 <figure class="hero" id="hero">
                     <div class="compare" style="--pos: 50%">
-                        <img class="compare-base" src="images/home/hero_guidance_cover.webp" alt="Image without watermark" width="512" height="512">
-                        <img class="compare-top" src="images/home/hero_guidance_wm.webp" alt="Watermarked image" width="512" height="512">
+                        <img class="compare-base" src="images/home/hero_snw_cover.webp" alt="Image without watermark" width="512" height="512">
+                        <img class="compare-top" src="images/home/hero_snw_wm.webp" alt="Watermarked image" width="512" height="512">
                         <span class="compare-label left" data-label-left>No watermark</span>
                         <span class="compare-label right" data-label-right>Guidance</span>
                         <div class="compare-handle" aria-hidden="true"></div>
@@ -74,9 +74,9 @@
                     <div class="hero-side">
                         <p class="hero-title">What does our watermark look like?</p>
                         <div class="seg" role="group" aria-label="Watermarking method">
-                            <button type="button" data-method="guidance" aria-pressed="true">Guidance</button>
+                            <button type="button" data-method="snw" aria-pressed="true">SNW</button>
                             <button type="button" data-method="ssb" aria-pressed="false">SSB</button>
-                            <button type="button" data-method="snw" aria-pressed="false">SNW</button>
+                            <button type="button" data-method="guidance" aria-pressed="false">Guidance</button>
                         </div>
                         <label class="toggle"><input type="checkbox" data-residual> Show amplified residual</label>
                         <figcaption data-caption></figcaption>
@@ -233,7 +233,7 @@
                 right = hero.querySelector('[data-label-right]'), caption = hero.querySelector('[data-caption]'),
                 residual = hero.querySelector('[data-residual]'), toggle = residual.closest('label'),
                 buttons = hero.querySelectorAll('[data-method]');
-            let method = 'guidance';
+            let method = 'snw';
             function update() {
                 const m = M[method];
                 residual.disabled = !m.residual;
