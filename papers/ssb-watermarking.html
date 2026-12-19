@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A theoretical framework for seed-based watermarking (capacity, fidelity, watermarking security) and SSB, a lattice-based secure scheme.">
+    <meta name="author" content="Enoal Gesny, Eva Giboulot">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Secure Seed-Based Multi-bit Watermarking for Diffusion Models from First Principles">
+    <meta property="og:description" content="A theoretical framework for seed-based watermarking (capacity, fidelity, watermarking security) and SSB, a lattice-based secure scheme.">
+    <meta property="og:url" content="https://enoalg.github.io/papers/ssb-watermarking.html">
+    <title>Secure Seed-Based Multi-bit Watermarking for Diffusion Models from First Principles - Enoal Gesny</title>
+    <link rel="stylesheet" href="../style.css?v=5">
+    <link rel="canonical" href="https://enoalg.github.io/papers/ssb-watermarking.html">
+</head>
+
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <img src="../id.jpg" alt="Photo of Enoal Gesny" class="portrait">
+            <h1 class="name"><a href="../index.html">Enoal Gesny</a></h1>
+            <p class="role">PhD student · Inria Rennes<br>ARTISHAU team</p>
+
+            <ul class="nav">
+                <li><a href="../index.html">About</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+
+            <ul class="links">
+                <li><a href="https://github.com/EnoalG" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="" aria-hidden="true">GitHub</a></li>
+                <li><a href="https://scholar.google.com/citations?user=yJAq7BEAAAAJ&hl=fr" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="" aria-hidden="true">Google Scholar</a></li>
+                <li><a href="https://fr.linkedin.com/in/enoal-gesny-531341213" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="" aria-hidden="true">LinkedIn</a></li>
+                <li><a href="https://bsky.app/profile/enoal.bsky.social" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Bluesky_Logo.svg" alt="" aria-hidden="true">Bluesky</a></li>
+                <li><a href="https://x.com/EnoalGesny" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" alt="" aria-hidden="true">X</a></li>
+            </ul>
+
+            <img src="../logo_artishau-c.png" alt="ARTISHAU team logo" class="team-logo">
+        </aside>
+
+        <main class="paper">
+            <a href="../publications.html" class="back-link">&larr; Publications</a>
+            <header class="paper-head">
+                <h1 class="paper-title">Secure Seed-Based Multi-bit Watermarking for Diffusion Models from First Principles</h1>
+                <p class="paper-meta"><span class="me">Enoal Gesny</span>, Eva Giboulot</p>
+                <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2026</p>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2605.06153" target="_blank" rel="noopener">arXiv</a>
+                    <a href="../SSB_Watermarking.html" target="_blank" rel="noopener" class="highlight">Slides</a>
+                </div>
+            </header>
+
+            <p class="tldr"><strong>TL;DR.</strong> Seed-based watermarks are evaluated empirically, so the results depend on the diffusion model, the solver and the inversion. We decouple the decision mechanism from the diffusion, define capacity, fidelity and watermarking security in closed form, and propose SSB, a lattice-based scheme that covers the whole trade-off, including a perfectly secure regime.</p>
+
+            <section>
+                <h3>Decoupling the decision from the diffusion</h3>
+                <figure>
+                    <img src="figures/s_seedbased.webp" alt="Seed-based watermarking pipeline" loading="lazy">
+                    <figcaption>Seed-based watermarking: the message drives the sampling of the seed, and decoding inverts the diffusion.</figcaption>
+                </figure>
+                <p>A seed-based watermark (Tree-Rings, Gaussian Shading, PRC) samples the initial latent from a key- and message-dependent distribution, then recovers it by inverting the diffusion. We split such a system into a <em>projection</em> f (the inverse diffusion, model-dependent) and a <em>decision mechanism</em> d with its embedding (model-agnostic). Security and fidelity live in the second part only, so they can be analysed theoretically. The first part only determines how much noise reaches the latent space.</p>
+            </section>
+
+            <section>
+                <h3>A realistic attribution scenario</h3>
+                <figure>
+                    <img src="figures/s_scenario.webp" alt="Attribution scenario with an API" loading="lazy">
+                    <figcaption>Alice runs a generation API with one secret key and gives each user a unique message.</figcaption>
+                </figure>
+                <p>Alice exposes a generation API and traces users by embedding a unique ID in every image. She holds a <em>single, fixed</em> key: using several keys would make attribution impossible without an oracle telling her which key to try. This constraint, often overlooked, drives all the definitions below.</p>
+            </section>
+
+            <section>
+                <h3>Robustness becomes capacity, quality becomes fidelity</h3>
+                <figure>
+                    <img src="figures/s_robcap.webp" alt="Robustness versus capacity" loading="lazy">
+                    <figcaption>Any image transform is modelled as Gaussian noise in latent space. Capacity then measures how many bits survive.</figcaption>
+                </figure>
+                <p>Any image transformation is modelled as additive white Gaussian noise of variance σ² in the latent space. We measure σ² for JPEG, contrast, crop, … on Sana, Z-Image Turbo and Qwen-Image. Seen through the decision mechanism, each bit then goes through a binary symmetric channel with flip probability p(σ), and the Shannon capacity 1 − h<sub>2</sub>(p(σ)) summarises robustness independently of the error-correcting code.</p>
+                <figure>
+                    <img src="figures/s_fidelity.webp" alt="Quality versus fidelity" loading="lazy">
+                    <figcaption>Instead of measuring image quality (FID, CLIP), we measure how far the watermarked seed distribution is from N(0, I).</figcaption>
+                </figure>
+                <p>FID and CLIP depend on the model and miss failure modes such as loss of diversity. For instance, Gaussian Shading halves the seed support of each user without affecting the FID. Since the seed is what drives generation, we define <em>fidelity</em> as the KL divergence between N(0, I) and the watermarked seed distribution, for a fixed key <em>and</em> a fixed message, because each user always receives the same message.</p>
+            </section>
+
+            <section>
+                <h3>Watermarking security is not cryptographic security</h3>
+                <figure>
+                    <img src="figures/s_crypto.webp" alt="Cryptographic versus watermarking security" loading="lazy">
+                    <figcaption>Encryption hides the message, but the codeword itself can still be read from the content.</figcaption>
+                </figure>
+                <p>Gaussian Shading and PRC encrypt the message, but the codeword carrier is not secret: it is simply the sign of the seed. An attacker who knows the scheme (Kerckhoffs' principle) and steals a single image of another user can read that user's codeword, sample a fresh seed carrying it, and generate new images that will be attributed to the victim.</p>
+                <figure>
+                    <img src="figures/s_threat.webp" alt="Spoofing threat model" loading="lazy">
+                    <figcaption>Eve learns the system from Kerckhoffs and steals images from Camille to impersonate her.</figcaption>
+                </figure>
+                <p>We measure security with the <em>security ratio</em> η: the number of watermarked observations (in units of the latent size L) an attacker needs to estimate the key better than chance. For Gaussian Shading and PRC, η = 1/L: one image is enough.</p>
+            </section>
+
+            <section>
+                <h3>SSB: a lattice-based construction</h3>
+                <figure>
+                    <img src="figures/s_lattice.webp" alt="SSB nested lattice embedding" loading="lazy">
+                    <figcaption>Codeword bits pick cells of a coarse alternating lattice. Samples are drawn inside nested fine cells and rotated by the secret matrix U.</figcaption>
+                </figure>
+                <p>SSB draws inspiration from classic quantization-based watermarking. A secret matrix U with orthonormal columns selects the watermarked subspace. Each codeword bit is encoded by a coarse alternating lattice of step Δ, and its value is sampled from a truncated Gaussian inside a nested fine cell of width δ. The orthogonal complement of the seed is fresh Gaussian noise: z = (I − UU<sup>⊤</sup>)z′ + U z<sub>u</sub>. Decoding applies the coarse lattice to U<sup>⊤</sup>ẑ.</p>
+                <p>When Δ → ∞, the lattice reduces to the sign function, which is exactly Gaussian Shading. Varying (Δ, δ) moves the scheme along a characteristic surface. Capacity, fidelity (through a CLT argument) and security against the optimal PCA attack (Marchenko–Pastur) all have closed forms, and a perfectly secure regime (η = +∞) exists around Δ ≈ 1.6.</p>
+            </section>
+
+            <section>
+                <h3>Theory matches practice</h3>
+                <figure>
+                    <img src="figures/s_val_rate.webp" alt="Bit accuracy and rate results" loading="lazy">
+                    <figcaption>Bit accuracy and achievable rate on Sana for SSB, Gaussian Shading and PRC under common transforms. Faded bars are theoretical values.</figcaption>
+                </figure>
+                <figure>
+                    <img src="figures/s_val_fidsec.webp" alt="Fidelity and security results" loading="lazy">
+                    <figcaption>Fidelity loss and security ratio. The (1.6, 0)-SSB regime is perfectly secure (η = +∞).</figcaption>
+                </figure>
+                <p>On 500 Sana images, the empirical bit accuracy, rate, fidelity and security match the theoretical predictions computed from the measured σ². SSB reaches a perfectly secure regime while keeping a usable rate, whereas Gaussian Shading and PRC are broken from a single image. As with every current seed-based scheme, 50% crops remain out of reach, and improving the inverse diffusion is left as an independent problem.</p>
+            </section>
+
+
+            <footer class="footer">&copy; 2026 Enoal Gesny</footer>
+        </main>
+    </div>
+</body>
+
+</html>

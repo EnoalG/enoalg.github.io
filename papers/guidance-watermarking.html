@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Turning any post-hoc watermark decoder into an in-generation watermark for diffusion models through gradient guidance.">
+    <meta name="author" content="Enoal Gesny, Eva Giboulot, Teddy Furon, Vivien Chappelier">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Guidance Watermarking for Diffusion Models">
+    <meta property="og:description" content="Turning any post-hoc watermark decoder into an in-generation watermark for diffusion models through gradient guidance.">
+    <meta property="og:url" content="https://enoalg.github.io/papers/guidance-watermarking.html">
+    <title>Guidance Watermarking for Diffusion Models - Enoal Gesny</title>
+    <link rel="stylesheet" href="../style.css?v=5">
+    <link rel="canonical" href="https://enoalg.github.io/papers/guidance-watermarking.html">
+</head>
+
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <img src="../id.jpg" alt="Photo of Enoal Gesny" class="portrait">
+            <h1 class="name"><a href="../index.html">Enoal Gesny</a></h1>
+            <p class="role">PhD student · Inria Rennes<br>ARTISHAU team</p>
+
+            <ul class="nav">
+                <li><a href="../index.html">About</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+
+            <ul class="links">
+                <li><a href="https://github.com/EnoalG" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="" aria-hidden="true">GitHub</a></li>
+                <li><a href="https://scholar.google.com/citations?user=yJAq7BEAAAAJ&hl=fr" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="" aria-hidden="true">Google Scholar</a></li>
+                <li><a href="https://fr.linkedin.com/in/enoal-gesny-531341213" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="" aria-hidden="true">LinkedIn</a></li>
+                <li><a href="https://bsky.app/profile/enoal.bsky.social" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Bluesky_Logo.svg" alt="" aria-hidden="true">Bluesky</a></li>
+                <li><a href="https://x.com/EnoalGesny" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" alt="" aria-hidden="true">X</a></li>
+            </ul>
+
+            <img src="../logo_artishau-c.png" alt="ARTISHAU team logo" class="team-logo">
+        </aside>
+
+        <main class="paper">
+            <a href="../publications.html" class="back-link">&larr; Publications</a>
+            <header class="paper-head">
+                <h1 class="paper-title">Guidance Watermarking for Diffusion Models</h1>
+                <p class="paper-meta"><span class="me">Enoal Gesny</span>, Eva Giboulot, Teddy Furon, Vivien Chappelier</p>
+                <p class="paper-venue">International Conference on Learning Representations (ICLR), 2026</p>
+                <div class="pub-links">
+                    <a href="https://iclr.cc/virtual/2026/poster/10011427" target="_blank" rel="noopener">Article</a>
+                    <a href="https://arxiv.org/abs/2509.22126" target="_blank" rel="noopener">arXiv</a>
+                    <a href="https://github.com/EnoalG/Guidance-Watermarking-for-Diffusion-Models" target="_blank" rel="noopener">Code</a>
+                    <a href="../Guidance_Watermarking.html" target="_blank" rel="noopener" class="highlight">Slides</a>
+                </div>
+            </header>
+
+            <p class="tldr"><strong>TL;DR.</strong> We use the gradient of any off-the-shelf watermark decoder as a guidance signal during diffusion. This turns a post-hoc watermarking scheme into an in-generation one, with no retraining of the diffusion model or of the decoder, and the watermark ends up in the semantics of the image rather than in an added noise.</p>
+
+            <section>
+                <h3>Where can the watermark go?</h3>
+                <figure>
+                    <img src="figures/g_overview.webp" alt="Overview of watermarking strategies for diffusion models" loading="lazy">
+                    <figcaption>Existing options: seed-based, VAE fine-tuning and post-hoc. The missing one: during the diffusion itself.</figcaption>
+                </figure>
+                <p>For generated images, a watermark is currently planted either in the initial noise (seed-based: Tree-Rings, Gaussian Shading), in a fine-tuned VAE decoder (Stable Signature), or added after generation (post-hoc: VideoSeal, TrustMark). Seed-based methods need to invert the diffusion at detection time, and VAE fine-tuning concentrates the watermark energy in high frequencies, which hurts robustness to low-pass processing such as JPEG. We look at the remaining option: embedding the watermark <em>along the denoising trajectory</em>.</p>
+            </section>
+
+            <section>
+                <h3>Watermark guidance</h3>
+                <figure>
+                    <img src="figures/g_diagram.webp" alt="Guidance watermarking diagram" loading="lazy">
+                    <figcaption>At each guided step, the diffusion is completed, the image is decoded, and the gradient of the decoding loss steers the latent.</figcaption>
+                </figure>
+                <p>We keep the decoder φ of an existing post-hoc scheme and treat it like a classifier in classifier guidance. From the current latent z<sub>t</sub>, we finish the diffusion and the VAE decoding to get an image x<sub>0</sub>, compute the loss L = 1 − cos(φ(x<sub>0</sub>), u<sub>m</sub>) where u<sub>m</sub> is the antipodal modulation of the message (or the secret vector in zero-bit), and correct the noise estimate: ε̂ = ε<sub>θ</sub> − ω√(1−ᾱ<sub>t</sub>) ∇ log L.</p>
+                <p>To make it tractable, guidance is only switched on for the last diffusion steps, the gradient is taken with respect to z<sub>0</sub> instead of z<sub>t</sub>, and its norm is clipped to control how much watermark signal is added at each step. The method is agnostic to the solver: we use it with Euler and flow-matching schedulers.</p>
+            </section>
+
+            <section>
+                <h3>A single loss for decoding and detection</h3>
+                <figure>
+                    <img src="figures/g_geometry.webp" alt="Geometric view of the guidance in the feature space" loading="lazy">
+                    <figcaption>The guidance progressively rotates the extracted feature φ(x<sub>0</sub>(z<sub>t</sub>)) toward the secret direction u<sub>m</sub>.</figcaption>
+                </figure>
+                <p>Minimizing the angle θ between φ(x) and u<sub>m</sub> serves both multi-bit decoding (all signs match once θ is small enough) and zero-bit detection. If φ(X) is isotropic on non-watermarked images (enforced by whitening), the cosine directly gives an exact p-value through the regularized incomplete beta function. Minimizing the loss therefore minimizes the p-value, so the false-alarm rate stays provable even at 10<sup>−100</sup>.</p>
+            </section>
+
+            <section>
+                <h3>Robustness for free (or almost)</h3>
+                <figure>
+                    <img src="figures/g_augment.webp" alt="Guidance with a set of augmentations" loading="lazy">
+                    <figcaption>The loss is evaluated on transformed versions of the image. The per-transformation gradients are merged with PCGrad.</figcaption>
+                </figure>
+                <p>Instead of guiding toward the clean image only, we compute the loss on a set of transformations T(x<sub>0</sub>) (JPEG, crop, contrast, …) and aggregate the gradients with PCGrad to resolve conflicting directions. The set may contain transformations the decoder was <em>never trained on</em>: adding a 90° rotation or a median filter patches these weaknesses of Stable Signature without retraining it. Because the gradient flows through the original, non-watermarked VAE, the watermark also survives VAE purification, which easily removes Stable Signature.</p>
+                <figure>
+                    <img src="figures/g_unknown.webp" alt="Detection under unknown attacks on SD2" loading="lazy">
+                    <figcaption>Zero-bit detection on SD2: Stable Signature (dashed) collapses under rotation and median filtering, its guided version (solid) does not.</figcaption>
+                </figure>
+            </section>
+
+            <section>
+                <h3>What the watermark looks like</h3>
+                <figure>
+                    <img src="figures/g_example.webp" alt="Guidance versus post-hoc watermark residuals" loading="lazy">
+                    <figcaption>Same prompt and seed with Sana. Top: guidance watermark and its residual. Bottom: post-hoc watermark and its residual.</figcaption>
+                </figure>
+                <p>With a suitable guidance strength, the composition of the image is preserved: the watermark changes tones, colors and small shapes, so the residual carries image structure instead of a noise-like pattern. The PSNR with respect to the non-watermarked image is therefore low, but FID and CLIP score are unchanged. This sits between the full semantic change of seed-based methods and the invisible additive signal of post-hoc ones.</p>
+            </section>
+
+            <section>
+                <h3>Results in a nutshell</h3>
+                <ul>
+                    <li>Tested on Stable Diffusion 2, Flux and Sana with the VideoSeal and Stable Signature decoders.</li>
+                    <li>Guided VideoSeal gains +16 to +38 bits of capacity over post-hoc VideoSeal. Guided Stable Signature roughly triples the capacity of Stable Signature.</li>
+                    <li>Unlike Tree-Rings and Gaussian Shading, the scheme survives 50% crops and 90° rotations, because it inherits the robustness of the decoder.</li>
+                    <li>Detection is a single forward pass of the decoder, with no diffusion inversion: up to 50× faster than seed-based schemes.</li>
+                    <li>Limitations: robustness depends on the image content, and guidance costs extra diffusion steps (about 15 guided steps to match post-hoc VideoSeal on Sana).</li>
+                </ul>
+            </section>
+
+
+            <footer class="footer">&copy; 2026 Enoal Gesny</footer>
+        </main>
+    </div>
+</body>
+
+</html>

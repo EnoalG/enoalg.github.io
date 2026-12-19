@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fair zero-bit comparison of robustness and security between modern DNN post-hoc watermarking and the classical Broken-Arrows scheme.">
+    <meta name="author" content="Enoal Gesny, Eva Giboulot">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Do Modern Post-Hoc Watermarking Methods Beat Broken-Arrows?">
+    <meta property="og:description" content="A fair zero-bit comparison of robustness and security between modern DNN post-hoc watermarking and the classical Broken-Arrows scheme.">
+    <meta property="og:url" content="https://enoalg.github.io/papers/broken-arrows.html">
+    <title>Do Modern Post-Hoc Watermarking Methods Beat Broken-Arrows? - Enoal Gesny</title>
+    <link rel="stylesheet" href="../style.css?v=5">
+    <link rel="canonical" href="https://enoalg.github.io/papers/broken-arrows.html">
+</head>
+
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <img src="../id.jpg" alt="Photo of Enoal Gesny" class="portrait">
+            <h1 class="name"><a href="../index.html">Enoal Gesny</a></h1>
+            <p class="role">PhD student · Inria Rennes<br>ARTISHAU team</p>
+
+            <ul class="nav">
+                <li><a href="../index.html">About</a></li>
+                <li><a href="../publications.html">Publications</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+
+            <ul class="links">
+                <li><a href="https://github.com/EnoalG" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="" aria-hidden="true">GitHub</a></li>
+                <li><a href="https://scholar.google.com/citations?user=yJAq7BEAAAAJ&hl=fr" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" alt="" aria-hidden="true">Google Scholar</a></li>
+                <li><a href="https://fr.linkedin.com/in/enoal-gesny-531341213" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="" aria-hidden="true">LinkedIn</a></li>
+                <li><a href="https://bsky.app/profile/enoal.bsky.social" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Bluesky_Logo.svg" alt="" aria-hidden="true">Bluesky</a></li>
+                <li><a href="https://x.com/EnoalGesny" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" alt="" aria-hidden="true">X</a></li>
+            </ul>
+
+            <img src="../logo_artishau-c.png" alt="ARTISHAU team logo" class="team-logo">
+        </aside>
+
+        <main class="paper">
+            <a href="../publications.html" class="back-link">&larr; Publications</a>
+            <header class="paper-head">
+                <h1 class="paper-title">Do Modern Post-Hoc Watermarking Methods Beat Broken-Arrows?</h1>
+                <p class="paper-meta"><span class="me">Enoal Gesny</span>, Eva Giboulot</p>
+                <p class="paper-venue">ACM Workshop on Information Hiding and Multimedia Security (IH&amp;MMSec), 2026</p>
+                <div class="pub-links">
+                    <a href="https://dl.acm.org/doi/full/10.1145/3785353.3815081" target="_blank" rel="noopener">Article</a>
+                    <a href="https://arxiv.org/abs/2605.27135" target="_blank" rel="noopener">arXiv</a>
+                    <a href="../Broken_Arrows.html" target="_blank" rel="noopener" class="highlight">Slides</a>
+                </div>
+            </header>
+
+            <p class="tldr"><strong>TL;DR.</strong> Compared fairly (zero-bit detection, fixed watermark power, P<sub>FA</sub> = 10<sup>−6</sup>), the classical Broken-Arrows scheme (2008) is about as robust as VideoSeal and TrustMark against value-metric processing, and far more secure as soon as the attacker gets access to the detector.</p>
+
+            <section>
+                <h3>Two generations of watermarking</h3>
+                <figure>
+                    <img src="figures/b_history.webp" alt="Classical watermarking pipeline" loading="lazy">
+                    <figcaption>Classical watermarking: a secret projection of transform coefficients, embedding in a secret subspace, and a detector with a key.</figcaption>
+                </figure>
+                <p>Classical schemes such as Broken-Arrows project the wavelet coefficients of the image onto a secret subspace and push the projection deep inside a hypercone around a secret direction. Both the projection and the direction depend on the key, and the design builds on decades of signal processing, information theory and security analysis.</p>
+                <figure>
+                    <img src="figures/b_posthoc.webp" alt="Modern post-hoc watermarking pipeline" loading="lazy">
+                    <figcaption>Modern post-hoc watermarking: a neural encoder and decoder trained end-to-end with an augmentation layer.</figcaption>
+                </figure>
+                <p>Modern post-hoc methods (HiDDeN, TrustMark, VideoSeal) train a neural encoder/decoder pair with augmentations so that a multi-bit message survives image processing. They are flexible and very robust in benchmarks, but they have no notion of secret key and inherit the adversarial brittleness of neural networks.</p>
+            </section>
+
+            <section>
+                <h3>A common zero-bit ground</h3>
+                <figure>
+                    <img src="figures/b_hypercone.webp" alt="Hypercone detector" loading="lazy">
+                    <figcaption>Any decoder that projects an image to M dimensions becomes a hypercone detector with an exact false-alarm probability.</figcaption>
+                </figure>
+                <p>Tracing generated content is a detection problem, so we compare everything in the zero-bit setting. A multi-bit decoder already projects the image to r ∈ ℝ<sup>M</sup>. Skipping the final thresholding and using the antipodal-modulated message as secret direction k gives a hypercone detector, with P<sub>FA</sub> = 1 − I<sub>cos²θ</sub>(1/2, (M−1)/2) once the decoder output is whitened to be isotropic. All schemes are then compared at P<sub>FA</sub> = 10<sup>−6</sup> (as in BOWS-2) and at a fixed watermark power of 42 dB PSNR, on 1024×1024 natural images.</p>
+            </section>
+
+            <section>
+                <h3>Four attackers, from white-box to blind</h3>
+                <figure>
+                    <img src="figures/b_attacks.webp" alt="Attacks used in each scenario" loading="lazy">
+                    <figcaption>Attacked images and residuals for each scenario: white-box (DDN), black-box (CGBA), oracle (WmForger, Watermark in the Sand) and blind (VAE, regeneration, JPEG).</figcaption>
+                </figure>
+                <p>Security is evaluated as an erasure game with decreasing attacker knowledge. In the <em>white-box</em> scenario the attacker has the detector (DDN attack; for Broken-Arrows we even disclose the key and run the optimal attack). In the <em>black-box</em> scenario they can only query it (CGBA, 2,000 queries). In the <em>oracle</em> scenario they use a proxy (WmForger, and our faster variant of Watermark in the Sand). In the <em>blind</em> scenario they rely on JPEG, VAE purification and regeneration. We report the attack success rate as a function of the attack distortion (PSNR).</p>
+            </section>
+
+            <section>
+                <h3>Results</h3>
+                <figure>
+                    <img src="figures/b_access.webp" alt="Results when the attacker has access to the detector" loading="lazy">
+                    <figcaption>Worst-case attack success rate versus PSNR with access to the detector. A smaller area is better for the watermark.</figcaption>
+                </figure>
+                <p>With access to the detector, modern schemes collapse. White-box attacks erase VideoSeal and TrustMark at around 60 dB, close to the quantization limit, while the optimal attack on Broken-Arrows needs about 40 dB. In black-box, the gap is still about 15 dB. The many blind spots of DNN detectors make adversarial perturbations easy to find, a geometry that the Broken-Arrows detector rules out by construction.</p>
+                <figure>
+                    <img src="figures/b_noaccess.webp" alt="Results when the attacker has no access to the detector" loading="lazy">
+                    <figcaption>Worst-case attack success rate versus PSNR without access to the detector (oracle and blind scenarios).</figcaption>
+                </figure>
+                <p>Without access, all three schemes are robust: an attack needs PSNR ≤ 30 dB to erase the watermark. VideoSeal is the most robust in the blind scenario, but only marginally ahead of Broken-Arrows, while TrustMark fails under strong JPEG. Against oracle attacks, Broken-Arrows is the most secure for low-distortion attacks (PSNR ≥ 35 dB). Its weak spot is VAE purification, which removes mid-frequency wavelet sub-bands.</p>
+            </section>
+
+            <section>
+                <h3>Takeaways</h3>
+                <ul>
+                    <li>In a zero-bit, fixed-power setting, DNN post-hoc watermarking brings no significant gain in value-metric robustness over a 2008 classical scheme.</li>
+                    <li>It brings a significant loss in security: no secret key, and a detector that is vulnerable to adversarial examples.</li>
+                    <li>Caveats: modern methods are optimised for high-capacity multi-bit payloads rather than zero-bit detection, and geometric transformations, where they shine, are out of the scope of this study.</li>
+                </ul>
+            </section>
+
+
+            <footer class="footer">&copy; 2026 Enoal Gesny</footer>
+        </main>
+    </div>
+</body>
+
+</html>
